@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light Mode - Forest Green Tint */
+  --background: #f2fcf5; /* Minty white */
+  --foreground: #052e16; /* Very dark green */
+  --card-bg: #ffffff;
+  --card-border: #bbf7d0; /* Green 200 */
+  --primary: #16a34a; /* Green 600 */
+  --primary-hover: #15803d; /* Green 700 */
+  --muted: #475569; /* Slate 600 */
+  --input-bg: #ffffff;
+  --chart-grid: #e2e8f0;
+  --chart-text: #64748b;
+}
+
+[data-theme='dark'] {
+  /* Dark Mode - Deep Forest */
+  --background: #0f1c15; /* Very dark forest green */
+  --foreground: #e2e8f0; /* Slate 200 */
+  --card-bg: #1a2e22; /* Darker green for cards */
+  --card-border: #2f4f3e; /* Border color */
+  --primary: #22c55e; /* Green 500 */
+  --primary-hover: #16a34a; /* Green 600 */
+  --muted: #94a3b8; /* Slate 400 */
+  --input-bg: rgba(0, 0, 0, 0.2);
+  --chart-grid: #2f4f3e;
+  --chart-text: #94a3b8;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-muted: var(--muted);
+  --color-input-bg: var(--input-bg);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
